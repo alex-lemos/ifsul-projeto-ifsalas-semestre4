@@ -1,0 +1,70 @@
+/* Mobile First - base */
+
+/* Tablets e telas menores (até 768px) */
+@media (max-width: 768px) {
+  html, body {
+    font-size: 0.875rem; /* ~14px */
+  }
+
+  h1, h2, h3 {
+    font-size: calc(var(--titulo-size) + 0.25rem);
+  }
+
+  .conteudo {
+    gap: var(--espaco-medio);
+  }
+
+  .cards {
+    flex-direction: column; /* cards em coluna */
+  }
+
+  .atalhos {
+    flex-direction: column; /* atalhos abaixo */
+    align-items: center;
+  }
+
+  .atalhos-buttons {
+    flex-direction: column; /* botões em coluna */
+    width: 100%;
+  }
+
+  .atalho-btn {
+    width: 100%; /* botões ocupam toda a largura */
+  }
+
+  .filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filtros-form {
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+
+@media (min-width: 769px) {
+  .conteudo {
+    gap: var(--espaco-medio);
+  }
+}
+
+/* Laptops médios (769px a 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  h1, h2, h3 {
+    font-size: calc(var(--titulo-size) + 0.25rem);
+  }
+}
+
+/* Telas grandes (1025px ou mais) */
+@media (min-width: 1025px) {
+  h1, h2, h3 {
+    font-size: calc(var(--titulo-size) + 0.5rem);
+  }
+
+  .conteudo-wrapper {
+    max-width: 1200px;
+    margin: auto;
+  }
+}

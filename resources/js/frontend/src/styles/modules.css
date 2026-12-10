@@ -1,0 +1,241 @@
+/* ===========================
+   Página e Estrutura
+   =========================== */
+.inicio-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-grande);
+}
+
+.conteudo-wrapper {
+  display: flex;
+  flex-direction: column; /* padrão: coluna */
+  gap: var(--espaco-grande);
+  width: 100%;
+}
+
+/* ===========================
+   Atalhos
+   =========================== */
+.atalhos {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espaco-medio);
+}
+
+.atalhos h2 {
+  font-size: var(--texto-principal-size);
+  color: var(--cor-texto-principal);
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-pequeno);
+}
+
+.atalhos-buttons {
+  display: flex;
+  gap: var(--espaco-medio);
+}
+
+/* ===========================
+   Conteudo
+   =========================== */
+.conteudo {
+  display: flex;
+  flex-direction: column; /* padrão: coluna */
+  gap: var(--espaco-grande);
+}
+
+/*--------------------------------------------------------*/
+
+/* ===========================
+   Cards
+   =========================== */
+.card {
+  background-color: var(--cor-card);
+  padding: var(--espaco-medio);
+  border: 1px solid var(--cor-contorno);
+  border-radius: var(--radius-medio);
+  box-shadow: var(--sombra-leve);
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-medio);
+  text-align: left;
+}
+
+.card h2,
+.card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.valor {
+  font-size: 1.1rem;
+  font-weight: var(--peso-bold);
+  color: var(--cor-texto-principal);
+}
+
+/* Cards em linha */
+.cards {
+  display: flex;
+  gap: var(--espaco-medio);
+}
+
+.cards .card {
+  flex: 1;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ===========================
+   Ícones dentro dos cards
+   =========================== */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.8rem;
+  color: var(--cor-principal);
+}
+
+.icon.azul {
+  color: var(--cor-secundaria);
+}
+
+/*--------------------------------------------------------*/
+
+/* ===========================
+   Filtros
+   =========================== */
+.filtros {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espaco-medio);
+}
+
+.filtros h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-pequeno);
+  font-size: var(--texto-principal-size);
+  color: var(--cor-texto-principal);
+}
+
+.filtros-form {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--espaco-medio);
+  background-color: var(--cor-componente);
+}
+
+.filtros-form input,
+.filtros-form select {
+  padding: var(--padding-padrao);
+  border: 1px solid var(--cor-contorno);
+  border-radius: var(--radius-pequeno);
+  font-size: var(--texto-principal-size);
+}
+
+/*--------------------------------------------------------*/
+
+/* ===========================
+   Informações principais (Show)
+   =========================== */
+.card.informacoes {
+  flex-direction: column; /* empilha título e detalhes */
+  align-items: flex-start;
+  gap: var(--espaco-medio);
+}
+
+.informacoes-detalhes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espaco-pequeno);
+  width: 100%;
+}
+
+.informacoes-detalhes--status {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.informacoes-detalhes--quatro-colunas {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.informacoes-detalhes--tres-colunas {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.informacoes-detalhes--status .campo {
+  width: 100%;
+  min-width: 0;
+}
+
+.informacoes-detalhes .campo {
+  display: flex;
+  flex-direction: column;
+}
+
+.informacoes-detalhes .campo--full {
+  grid-column: 1 / -1;
+}
+
+.campo-foto-usuario {
+  align-items: center;
+  text-align: center;
+}
+
+.usuario-foto-detalhe {
+  width: 128px;
+  height: 128px;
+  margin-top: var(--espaco-pequeno);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.tabela-detalhes th,
+.tabela-detalhes td {
+  min-width: 0;
+  text-align: left;
+}
+
+.campo p {
+  color: var(--cor-texto-principal);
+}
+
+@media (max-width: 480px) {
+  .informacoes-detalhes--quatro-colunas {
+    grid-template-columns: 1fr;
+  }
+
+  .informacoes-detalhes--tres-colunas {
+    grid-template-columns: 1fr;
+  }
+
+  .informacoes-detalhes--status {
+    grid-template-columns: 1fr;
+  }
+}
+
+/*--------------------------------------------------------*/
+
+/* ===========================
+   Exclusão
+   =========================== */
+.alerta-exclusao {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cor-atencao);
+  padding: var(--espaco-grande);
+}
+
+.alerta-exclusao h2 {
+  font-size: 1.2rem; 
+}
+
+.btn-excluir {
+  background-color: var(--cor-critico);  
+  
+}
+
+.btn-excluir:hover {
+  background-color: var(--cor-critico-escuro);
+}

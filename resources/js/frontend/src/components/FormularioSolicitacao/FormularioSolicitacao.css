@@ -1,0 +1,317 @@
+.form-solicitacao .form-section {
+  margin-bottom: var(--espaco-medio);
+  padding-bottom: var(--espaco-medio);
+  border-bottom: 1px solid var(--cor-contorno);
+}
+
+.form-solicitacao .form-section--grid,
+.form-solicitacao .form-repeat-item {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+
+.form-solicitacao .form-section--grid {
+  gap: var(--espaco-pequeno) var(--espaco-medio);
+}
+
+.form-solicitacao .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.form-solicitacao .form-field label,
+.form-solicitacao .form-field-label {
+  display: block;
+  margin: 0;
+  color: var(--cor-texto-principal);
+  font-weight: var(--peso-medio);
+}
+
+.form-solicitacao .form-field input,
+.form-solicitacao .form-field select,
+.form-solicitacao .form-field textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+.form-solicitacao .form-field textarea {
+  min-height: 4rem;
+  resize: vertical;
+}
+
+.form-solicitacao .form-field--third {
+  grid-column: span 3;
+}
+
+.form-solicitacao .form-field--four-ninths {
+  grid-column: span 4;
+}
+
+.form-solicitacao .form-field--five-ninths {
+  grid-column: span 5;
+}
+
+.form-solicitacao .form-field--full {
+  grid-column: 1 / -1;
+}
+
+.form-solicitacao .form-multiselect {
+  position: relative;
+  border: 1px solid var(--cor-contorno);
+  border-radius: var(--radius-medio);
+  background-color: var(--cor-componente);
+}
+
+.form-solicitacao .form-multiselect[open] {
+  z-index: 20;
+}
+
+.form-solicitacao .form-multiselect summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-medio);
+  padding: var(--espaco-pequeno) var(--espaco-medio);
+  line-height: normal;
+  cursor: pointer;
+  list-style: none;
+}
+
+.form-solicitacao .form-multiselect summary::-webkit-details-marker {
+  display: none;
+}
+
+.form-solicitacao .form-multiselect summary::after {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  content: "";
+  flex: 0 0 auto;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.form-solicitacao .form-multiselect[open] summary::after {
+  transform: rotate(225deg);
+}
+
+.form-solicitacao .form-multiselect[open] summary {
+  border-bottom: 1px solid var(--cor-contorno);
+}
+
+.form-solicitacao .form-multiselect-options {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-pequeno);
+  max-height: 220px;
+  overflow-y: auto;
+  padding: var(--espaco-medio);
+  border: 1px solid var(--cor-contorno);
+  border-radius: 0 0 var(--radius-medio) var(--radius-medio);
+  background-color: var(--cor-componente);
+  box-shadow: var(--sombra-media);
+}
+
+.form-solicitacao .form-multiselect-options label {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-pequeno);
+  margin: 0;
+  cursor: pointer;
+  font-weight: var(--peso-normal);
+}
+
+.form-solicitacao .form-multiselect-options input[type="checkbox"],
+.form-solicitacao .form-checkbox input {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--cor-principal);
+}
+
+.form-solicitacao .form-section--alteracoes,
+.form-solicitacao .form-subsection,
+.form-solicitacao .form-repeat-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-solicitacao .form-section--alteracoes {
+  gap: 0.75rem;
+}
+
+.form-solicitacao .form-subsection,
+.form-solicitacao .form-repeat-list {
+  gap: var(--espaco-pequeno);
+}
+
+.form-solicitacao .form-subsection h4 {
+  margin: 0;
+  color: var(--cor-texto-principal);
+  font-size: 1rem;
+}
+
+.form-solicitacao .form-repeat-item {
+  align-items: center;
+  gap: var(--espaco-pequeno);
+}
+
+.form-solicitacao .form-repeat-item > input,
+.form-solicitacao .form-repeat-item > select {
+  grid-column: span 5;
+  width: 100%;
+  min-width: 0;
+}
+
+.form-solicitacao .form-repeat-item--professor > select,
+.form-solicitacao .form-repeat-item--sala > select:nth-child(2),
+.form-solicitacao .form-repeat-item--periodo > select:first-child,
+.form-solicitacao .form-repeat-item--periodo > select:nth-child(3) {
+  grid-column: span 2;
+}
+
+.form-solicitacao .form-repeat-item--periodo > .form-multiselect--periodos {
+  grid-column: span 3;
+  width: 100%;
+  min-width: 0;
+}
+
+.form-solicitacao .form-repeat-item .atalho-btn {
+  grid-column: span 2;
+  width: 100%;
+}
+
+.form-solicitacao .form-repeat-item .atalho-btn:disabled,
+.form-solicitacao .form-repeat-item .atalho-btn:disabled:hover {
+  background-color: var(--cor-contorno);
+  color: var(--cor-texto-secundario);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.form-solicitacao .form-add-button {
+  align-self: flex-start;
+  width: 200px;
+  max-width: 100%;
+}
+
+.form-solicitacao .form-section--tecnicas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espaco-pequeno);
+}
+
+.form-solicitacao .form-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-pequeno);
+  margin: 0;
+  cursor: pointer;
+}
+
+.form-solicitacao .form-section--status .form-field {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 18rem);
+  align-items: center;
+  gap: var(--espaco-medio);
+  max-width: 100%;
+}
+
+.form-solicitacao .form-section--status label {
+  white-space: nowrap;
+}
+
+.form-solicitacao .form-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: var(--espaco-grande);
+}
+
+.form-solicitacao .form-actions button {
+  padding: 0.6rem 1.2rem;
+}
+
+@media (max-width: 768px) {
+  .form-solicitacao .form-section--grid,
+  .form-solicitacao .form-repeat-item {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .form-solicitacao .form-field--via,
+  .form-solicitacao .form-field--full {
+    grid-column: 1 / -1;
+  }
+
+  .form-solicitacao .form-field--four-ninths {
+    grid-column: span 2;
+  }
+
+  .form-solicitacao .form-field--five-ninths {
+    grid-column: span 4;
+  }
+
+  .form-solicitacao .form-repeat-item--professor > input:first-child,
+  .form-solicitacao .form-repeat-item--sala > select:first-child {
+    grid-column: span 4;
+  }
+
+  .form-solicitacao .form-repeat-item--professor > select,
+  .form-solicitacao .form-repeat-item--sala > select:nth-child(2),
+  .form-solicitacao .form-repeat-item--periodo > select,
+  .form-solicitacao .form-repeat-item--periodo > .form-multiselect--periodos {
+    grid-column: span 2;
+  }
+
+  .form-solicitacao .form-repeat-item .atalho-btn {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-solicitacao {
+    padding: var(--espaco-medio);
+  }
+
+  .form-solicitacao .form-section--grid,
+  .form-solicitacao .form-repeat-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-solicitacao .form-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .form-solicitacao .form-section--grid .form-field,
+  .form-solicitacao .form-repeat-item > input,
+  .form-solicitacao .form-repeat-item > select,
+  .form-solicitacao .form-repeat-item > .form-multiselect,
+  .form-solicitacao .form-repeat-item .atalho-btn {
+    grid-column: 1 / -1;
+  }
+
+  .form-solicitacao .form-section--tecnicas {
+    grid-template-columns: 1fr;
+  }
+
+  .form-solicitacao .form-section--status .form-field {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--espaco-pequeno);
+  }
+
+  .form-solicitacao .form-section--status label {
+    white-space: normal;
+  }
+
+  .form-solicitacao .form-checkbox {
+    justify-content: flex-start;
+  }
+}

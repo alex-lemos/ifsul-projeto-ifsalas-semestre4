@@ -1,0 +1,75 @@
+/* Container de formulário */
+.form-container {
+  background-color: var(--cor-componente);
+  border-radius: var(--radius-grande);
+  box-shadow: var(--sombra-leve);
+  padding: var(--espaco-grande);
+  width: 100%;       /* ocupa toda a largura */
+  max-width: 700px; /* aumenta limite máximo */
+  margin: 0 auto;    /* centraliza */
+}
+
+/* Labels */
+label {
+  display: block;
+  font-family: var(--fonte-texto);
+  font-weight: var(--peso-bold);
+  color: var(--cor-texto-principal);
+  margin-top: var(--espaco-pequeno);
+}
+
+/* Inputs e selects */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: var(--espaco-pequeno) var(--espaco-medio);
+  border: 1px solid var(--cor-contorno);
+  border-radius: var(--radius-medio);
+  font-family: var(--fonte-texto);
+  font-size: var(--texto-principal-size);
+  color: var(--cor-texto-principal);
+  background-color: var(--cor-campo);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--cor-principal);
+  box-shadow: 0 0 0 3px var(--cor-principal-claro);
+  outline: none;
+}
+
+/* Botões de formulário */
+.form-actions {
+  margin-top: var(--espaco-medio);
+  display: flex;
+  gap: var(--espaco-medio);
+}
+
+.form-actions button {
+  width: 100%;
+}
+
+/* Mensagens de erro e sucesso */
+.form-error {
+  color: var(--cor-critico);
+  font-size: var(--texto-secundario-size);
+  margin-top: var(--espaco-pequeno);
+}
+
+.form-success {
+  color: var(--cor-principal);
+  font-size: var(--texto-secundario-size);
+  margin-top: var(--espaco-pequeno);
+}
+
+.usuario-foto-preview {
+  display: block;
+  width: 160px;
+  height: 160px;
+  margin: var(--espaco-pequeno) auto 0;
+  border-radius: var(--radius-medio);
+  object-fit: cover;
+}

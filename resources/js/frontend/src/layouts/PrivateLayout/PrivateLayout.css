@@ -1,0 +1,13 @@
+.private-layout {
+  min-height: 100vh;
+}
+
+/* Área principal*/
+.main {
+  flex: 1;
+  background-color: var(--cor-componente);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12); /* sombra para sobreposição */
+  padding: 2rem;
+  margin: 1rem;
+}

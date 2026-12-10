@@ -1,0 +1,128 @@
+/* Layout geral dividido ao meio */
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  transition: all 0.6s ease-in-out; /* transição suave */
+}
+
+/* Lado esquerdo - institucional com fundo */
+.login-info-side {
+  flex: 1;
+  background: url("../../assets/img/fundo-login.jpg") no-repeat center center;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--espaco-grande);
+  color: var(--cor-texto-alternativo);
+  transition: flex 0.6s ease-in-out, padding 0.6s ease-in-out, background 0.6s ease-in-out;
+}
+
+.login-info-content {
+  max-width: 500px;
+}
+
+.login-logo {
+  width: 100%;
+  max-width: clamp(150px, 30vw, 400px);
+  height: auto;
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.9));
+}
+
+.slogan {
+  font-family: var(--fonte-slogan);
+  font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+  margin-bottom: var(--espaco-medio);
+  font-weight: var(--peso-medio);
+  text-align: center;
+}
+
+.slogan,
+.features li {
+  color: var(--cor-texto-alternativo);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+}
+
+.features li {
+  margin-bottom: var(--espaco-pequeno);
+  font-size: clamp(0.85rem, 1.2vw, 1rem);
+}
+
+/* Lado direito - formulário */
+.login-form-side {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--cor-tela);
+  padding: var(--espaco-grande);
+  transition: flex 0.6s ease-in-out, padding 0.6s ease-in-out, background-color 0.6s ease-in-out;
+}
+
+/* Container do formulário */
+.login-form-side .form-container {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: var(--espaco-medio);
+  transition: max-width 0.6s ease-in-out;
+}
+
+/* Título do login */
+.login-title {
+  text-align: center;
+  margin-bottom: var(--espaco-medio);
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-bold);
+  font-size: clamp(1.25rem, 2vw, 2rem);
+}
+
+/* Mensagem de erro */
+.login-form-side .form-error {
+  text-align: center;
+}
+
+/* Link extra abaixo do formulário */
+.login-extra {
+  margin-top: var(--espaco-medio);
+  text-align: center;
+}
+
+.login-extra a {
+  color: var(--cor-secundaria);
+  font-weight: var(--peso-medio);
+}
+
+/* Telas até 900px */
+@media (max-width: 900px) {
+  .login-page {
+    flex-direction: column;
+    background: url("../../assets/img/fundo-login.jpg") no-repeat center center;
+    background-size: cover;
+  }
+
+  .login-info-side {
+    margin-top: 50px;
+  }
+
+  .login-info-side,
+  .login-form-side {
+    flex: none;
+    width: 100%;
+    padding: var(--espaco-medio);
+    background: none;
+  }
+
+  .login-logo {
+    max-width: 180px;
+  }
+
+  .login-form-side .form-container {
+    max-width: 300px;
+  }
+}

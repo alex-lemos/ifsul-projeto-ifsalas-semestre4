@@ -1,0 +1,98 @@
+/* Reset e base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Tipografia global */
+html, body {
+  font-family: var(--fonte-texto);
+  font-size: var(--texto-principal-size);
+  font-weight: var(--peso-normal);
+  color: var(--cor-texto-principal);
+  background-color: var(--cor-tela);
+  line-height: 1.5;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: var(--cor-secundaria);
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--cor-secundaria-escuro);
+}
+
+/* Títulos */
+h1, h2, h3, h4 {
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-bold);
+  color: var(--cor-texto-principal);
+}
+
+/* Textos secundários */
+p, span {
+  color: var(--cor-texto-secundario);
+}
+
+/* Botões padrão */
+button,
+.atalho-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--espaco-pequeno);
+  border: none;
+  background-color: var(--cor-button);
+  color: var(--cor-texto-alternativo);
+  font-family: var(--fonte-titulo);
+  font-size: var(--botao-size);
+  font-weight: var(--peso-medio);
+  border-radius: var(--radius-medio);
+  padding: var(--espaco-pequeno) var(--espaco-medio);
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover,
+.atalho-btn:hover {
+  background-color: var(--cor-button-hover);
+  color: var(--cor-texto-alternativo);
+}
+
+button:active,
+.atalho-btn:active {
+  transform: scale(0.98);
+}
+
+/* Tooltip */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 120%;
+  /* acima do ícone */
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--cor-texto-principal);
+  color: var(--cor-texto-alternativo);
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-pequeno);
+  font-size: var(--texto-secundario-size);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+[data-tooltip]:hover::after {
+  opacity: 1;
+}
+

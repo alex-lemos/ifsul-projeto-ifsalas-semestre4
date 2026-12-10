@@ -1,0 +1,85 @@
+/* ===========================
+   Tabela
+   =========================== */
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.tabela th,
+.tabela td {
+  padding: var(--espaco-pequeno) var(--espaco-medio);
+  border-bottom: 1px solid var(--cor-contorno);
+  vertical-align: middle;
+  text-align: center;
+  min-width: 150px;
+  max-width: 400px;
+}
+
+.tabela th {
+  background: var(--cor-card);
+  font-weight: var(--peso-bold);
+  color: var(--cor-texto-principal);
+}
+
+.tabela tr:hover {
+  background: var(--cor-componente-secundario);
+}
+
+.tabela tbody tr[tabindex="0"] {
+  cursor: pointer;
+}
+
+.tabela tbody tr[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--cor-secundaria);
+  outline-offset: -2px;
+}
+
+/* ===========================
+   Status
+   =========================== */
+.status {
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pequeno);
+  font-weight: var(--peso-medio);
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.status-solicitacao {
+  display: inline-block;
+  width: 7rem;
+  text-align: center;
+}
+
+.status.concluido {
+  background: var(--cor-principal-claro);
+  color: var(--cor-texto-principal);
+}
+
+.status.cancelado {
+  background: var(--cor-critico-claro);
+  color: var(--cor-texto-principal);
+}
+
+.status.pendente {
+  background: var(--cor-atencao);
+  color: var(--cor-texto-principal);
+}
+
+/* ===========================
+   Paginação
+   =========================== */
+.paginacao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--espaco-medio);
+}
+
+.paginacao span {
+  color: var(--cor-texto-principal);
+  display: flex;
+  align-items: center;
+}

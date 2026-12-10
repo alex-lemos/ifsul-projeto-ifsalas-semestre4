@@ -1,0 +1,2600 @@
+{
+  "info": {
+    "_postman_id": "ddbd76d2-ff5c-4435-8daf-9061f83a6eae",
+    "name": "IFSalas_API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54442485",
+    "_collection_link": "https://go.postman.co/collection/54442485-ddbd76d2-ff5c-4435-8daf-9061f83a6eae?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "token",
+          "item": [
+            {
+              "name": "Login Token Admin",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const {token}  = pm.response.json()\r\npm.collectionVariables.set('TOKEN',token)"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "email",
+                      "value": "admin@example.com"
+                    },
+                    {
+                      "key": "password",
+                      "value": "admin123"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/token/login",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "token",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login Token Manager",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const {token}  = pm.response.json()\r\npm.collectionVariables.set('TOKEN',token)"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "email",
+                      "value": "manager@example.com"
+                    },
+                    {
+                      "key": "password",
+                      "value": "manager123"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/token/login",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "token",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login Token",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const {token}  = pm.response.json()\r\npm.collectionVariables.set('TOKEN',token)"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "email",
+                      "value": "test@example.com"
+                    },
+                    {
+                      "key": "password",
+                      "value": "teste123"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/token/login",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "token",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Logout Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "revogar_todos",
+                      "value": "true"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/token/logout",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "token",
+                    "logout"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "user Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/user",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "user"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "cookies",
+          "item": [
+            {
+              "name": "CSRF-COOKIES",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "var xsrfCookie = pm.cookies.get(\"XSRF-TOKEN\");\r\nif (xsrfCookie) {\r\n    pm.collectionVariables.set(\"XSRF-TOKEN\", decodeURIComponent(xsrfCookie));\r\n}\r\n"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/sanctum/csrf-cookie",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "sanctum",
+                    "csrf-cookie"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login Cookies Admin",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "var xsrfCookie = pm.cookies.get(\"XSRF-TOKEN\");\r\nif (xsrfCookie) {\r\n    pm.collectionVariables.set(\"XSRF-TOKEN\", decodeURIComponent(xsrfCookie));\r\n}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{XSRF-TOKEN}}"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "email",
+                      "value": "admin@example.com"
+                    },
+                    {
+                      "key": "password",
+                      "value": "admin123"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/login",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login Cookies Maneger",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "var xsrfCookie = pm.cookies.get(\"XSRF-TOKEN\");\r\nif (xsrfCookie) {\r\n    pm.collectionVariables.set(\"XSRF-TOKEN\", decodeURIComponent(xsrfCookie));\r\n}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{XSRF-TOKEN}}"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "email",
+                      "value": "manager@example.com"
+                    },
+                    {
+                      "key": "password",
+                      "value": "manager123"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/login",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login Cookies",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "var xsrfCookie = pm.cookies.get(\"XSRF-TOKEN\");\r\nif (xsrfCookie) {\r\n    pm.collectionVariables.set(\"XSRF-TOKEN\", decodeURIComponent(xsrfCookie));\r\n}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{XSRF-TOKEN}}"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "email",
+                      "value": "test@example.com"
+                    },
+                    {
+                      "key": "password",
+                      "value": "teste123"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/login",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Logout Cookies",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{XSRF-TOKEN}}"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "disabled": true
+                  }
+                ],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/logout",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "logout"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "user Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/user",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "user"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "token",
+          "item": [
+            {
+              "name": "show Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/users/:user",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    ":user"
+                  ],
+                  "variable": [
+                    {
+                      "key": "user",
+                      "value": "{{USER_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "index Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/users",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "teste update"
+                    },
+                    {
+                      "key": "email",
+                      "value": "testeupdate@email.com"
+                    },
+                    {
+                      "key": "password",
+                      "value": "12345678"
+                    },
+                    {
+                      "key": "password_confirmation",
+                      "value": "12345678"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/users/:user",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    ":user"
+                  ],
+                  "variable": [
+                    {
+                      "key": "user",
+                      "value": "{{USER_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update Token (is_admin)",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"is_admin\": false\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/users/:user/status",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    ":user",
+                    "status"
+                  ],
+                  "variable": [
+                    {
+                      "key": "user",
+                      "value": "{{USER_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/users/:user",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    ":user"
+                  ],
+                  "variable": [
+                    {
+                      "key": "user",
+                      "value": "{{USER_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "cookies",
+          "item": [
+            {
+              "name": "show Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/users/:user",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    ":user"
+                  ],
+                  "variable": [
+                    {
+                      "key": "user",
+                      "value": "{{USER_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "index Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/users",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{XSRF-TOKEN}}"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "name",
+                      "value": "teste update"
+                    },
+                    {
+                      "key": "email",
+                      "value": "testeupdate@email.com"
+                    },
+                    {
+                      "key": "password",
+                      "value": "12345678"
+                    },
+                    {
+                      "key": "password_confirmation",
+                      "value": "12345678"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/users/:user",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    ":user"
+                  ],
+                  "variable": [
+                    {
+                      "key": "user",
+                      "value": "{{USER_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update Cookies (is_admin)",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{XSRF-TOKEN}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"is_admin\": true\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/users/:user/status",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    ":user",
+                    "status"
+                  ],
+                  "variable": [
+                    {
+                      "key": "user",
+                      "value": "{{USER_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{XSRF-TOKEN}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/users/:user",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    ":user"
+                  ],
+                  "variable": [
+                    {
+                      "key": "user",
+                      "value": "{{USER_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "store (rota aberta)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();\r\nif (body.data && body.data.id) {\r\n  pm.collectionVariables.set(\"USER_ID\", body.data.id);\r\n}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "teste store"
+                },
+                {
+                  "key": "email",
+                  "value": "testestore@email.com"
+                },
+                {
+                  "key": "password",
+                  "value": "12345678"
+                },
+                {
+                  "key": "password_confirmation",
+                  "value": "12345678"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/users",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Departamentos",
+      "item": [
+        {
+          "name": "token",
+          "item": [
+            {
+              "name": "index Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/departamentos",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "departamentos"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "store Token",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();\r\nif (body.data && body.data.id) {\r\n  pm.collectionVariables.set(\"DEPARTAMENTO_ID\", body.data.id);\r\n}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "nome",
+                      "value": "teste store"
+                    },
+                    {
+                      "key": "email",
+                      "value": "testestore@email.com"
+                    },
+                    {
+                      "key": "telefone",
+                      "value": "53 123456789"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/departamentos/",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "departamentos",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "show Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/departamentos/:departamento",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "departamentos",
+                    ":departamento"
+                  ],
+                  "variable": [
+                    {
+                      "key": "departamento",
+                      "value": "{{DEPARTAMENTO_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "nome",
+                      "value": "teste update"
+                    },
+                    {
+                      "key": "email",
+                      "value": "testeupdate@email.com"
+                    },
+                    {
+                      "key": "telefone",
+                      "value": "53 123456789"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/departamentos/:departamento",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "departamentos",
+                    ":departamento"
+                  ],
+                  "variable": [
+                    {
+                      "key": "departamento",
+                      "value": "{{DEPARTAMENTO_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/departamentos/:departamento",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "departamentos",
+                    ":departamento"
+                  ],
+                  "variable": [
+                    {
+                      "key": "departamento",
+                      "value": "{{DEPARTAMENTO_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "cookies",
+          "item": [
+            {
+              "name": "index Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/departamentos",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "departamentos"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "store Cookies",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();\r\nif (body.data && body.data.id) {\r\n  pm.collectionVariables.set(\"DEPARTAMENTO_ID\", body.data.id);\r\n}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{XSRF-TOKEN}}"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "nome",
+                      "value": "teste Store"
+                    },
+                    {
+                      "key": "email",
+                      "value": "testestore@email.com"
+                    },
+                    {
+                      "key": "telefone",
+                      "value": "53 123456789"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/departamentos/",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "departamentos",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "show Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/departamentos/:departamento",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "departamentos",
+                    ":departamento"
+                  ],
+                  "variable": [
+                    {
+                      "key": "departamento",
+                      "value": "{{DEPARTAMENTO_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{XSRF-TOKEN}}"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "nome",
+                      "value": "teste update"
+                    },
+                    {
+                      "key": "email",
+                      "value": "testeupdate@email.com"
+                    },
+                    {
+                      "key": "telefone",
+                      "value": "53 123456789"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/departamentos/:departamento",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "departamentos",
+                    ":departamento"
+                  ],
+                  "variable": [
+                    {
+                      "key": "departamento",
+                      "value": "{{DEPARTAMENTO_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{XSRF-TOKEN}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/departamentos/:departamento",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "departamentos",
+                    ":departamento"
+                  ],
+                  "variable": [
+                    {
+                      "key": "departamento",
+                      "value": "{{DEPARTAMENTO_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Salas",
+      "item": [
+        {
+          "name": "token",
+          "item": [
+            {
+              "name": "index Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/salas",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "salas"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "store Token",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();\r\nif (body.data && body.data.id) {\r\n  pm.collectionVariables.set(\"SALA_ID\", body.data.id);\r\n}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "numero",
+                      "value": "teste store"
+                    },
+                    {
+                      "key": "nome",
+                      "value": "teste store"
+                    },
+                    {
+                      "key": "capacidade",
+                      "value": "20"
+                    },
+                    {
+                      "key": "tipo_sala",
+                      "value": "SALA"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/salas",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "salas"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "show Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/salas/:sala",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "salas",
+                    ":sala"
+                  ],
+                  "variable": [
+                    {
+                      "key": "sala",
+                      "value": "{{SALA_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "numero",
+                      "value": "teste update"
+                    },
+                    {
+                      "key": "nome",
+                      "value": "teste update"
+                    },
+                    {
+                      "key": "capacidade",
+                      "value": "25"
+                    },
+                    {
+                      "key": "tipo_sala",
+                      "value": "LAB"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/salas/:sala",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "salas",
+                    ":sala"
+                  ],
+                  "variable": [
+                    {
+                      "key": "sala",
+                      "value": "{{SALA_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/salas/:sala",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "salas",
+                    ":sala"
+                  ],
+                  "variable": [
+                    {
+                      "key": "sala",
+                      "value": "{{SALA_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "cookies",
+          "item": [
+            {
+              "name": "index Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/salas",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "salas"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "store Cookies",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();\r\nif (body.data && body.data.id) {\r\n  pm.collectionVariables.set(\"SALA_ID\", body.data.id);\r\n}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{XSRF-TOKEN}}"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "numero",
+                      "value": "teste store"
+                    },
+                    {
+                      "key": "nome",
+                      "value": "teste store"
+                    },
+                    {
+                      "key": "capacidade",
+                      "value": "20"
+                    },
+                    {
+                      "key": "tipo_sala",
+                      "value": "SALA"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/salas",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "salas"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "show Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/salas/:sala",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "salas",
+                    ":sala"
+                  ],
+                  "variable": [
+                    {
+                      "key": "sala",
+                      "value": "{{SALA_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{XSRF-TOKEN}}"
+                  }
+                ],
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    {
+                      "key": "numero",
+                      "value": "teste update"
+                    },
+                    {
+                      "key": "nome",
+                      "value": "teste update"
+                    },
+                    {
+                      "key": "capacidade",
+                      "value": "25"
+                    },
+                    {
+                      "key": "tipo_sala",
+                      "value": "LAB"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/salas/:sala",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "salas",
+                    ":sala"
+                  ],
+                  "variable": [
+                    {
+                      "key": "sala",
+                      "value": "{{SALA_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{XSRF-TOKEN}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/salas/:sala",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "salas",
+                    ":sala"
+                  ],
+                  "variable": [
+                    {
+                      "key": "sala",
+                      "value": "{{SALA_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Solicitacoes",
+      "item": [
+        {
+          "name": "token",
+          "item": [
+            {
+              "name": "index Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/solicitacoes",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitacoes"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "2",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "store Token",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();\r\nif (body.data && body.data.id) {\r\n  pm.collectionVariables.set(\"SOLICITACAO_ID\", body.data.id);\r\n}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"data_solicitacao\": \"2026-11-22\",\r\n  \"via_solicitacao\": \"TELEFONE\",\r\n  \"solicitante\": \"teste\",\r\n  \"motivo\": \"teste\",\r\n  \"modulo\": \"EJA\",\r\n  \"semestre\": \"OP\",\r\n  \"turno\": \"N\",\r\n  \"disciplina\": \"teste\",\r\n  \"alteracao_time_table\": \"PENDENTE\",\r\n  \"alteracao_suap\": \"PENDENTE\",\r\n  \"alteracao_site\": \"PENDENTE\",\r\n  \"status\": \"PENDENTE\",\r\n  \"salas\": [\r\n    {\r\n      \"sala_id\": 1,\r\n      \"tipo_vinculo\": \"ATUAL\"\r\n    }\r\n  ],\r\n  \"departamentos\": [\r\n    {\r\n      \"departamento_id\": 1\r\n    }\r\n  ],\r\n  \"alteracao_professores\": [\r\n    {\r\n      \"nome_professor\": \"Professor\",\r\n      \"tipo_professor\": \"ATUAL\"\r\n    }\r\n  ],\r\n  \"periodos\": [\r\n    {\r\n      \"dia\": \"SEX\",\r\n      \"referencia\": \"ATUAL\",\r\n      \"periodo\": 18\r\n    }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/solicitacoes",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitacoes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "filter Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/solicitacoes/filter?status=CONCLUIDO&perPage=10",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitacoes",
+                    "filter"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "CONCLUIDO"
+                    },
+                    {
+                      "key": "solicitante",
+                      "value": "Maria",
+                      "disabled": true
+                    },
+                    {
+                      "key": "departamento",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sala",
+                      "value": "3",
+                      "disabled": true
+                    },
+                    {
+                      "key": "perPage",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "show Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/solicitacoes/:solicitacao",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitacoes",
+                    ":solicitacao"
+                  ],
+                  "variable": [
+                    {
+                      "key": "solicitacao",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"data_solicitacao\": \"2026-11-22\",\r\n  \"via_solicitacao\": \"TELEFONE\",\r\n  \"solicitante\": \"Maria Silva\",\r\n  \"motivo\": \"Teste completo de atualização\",\r\n  \"modulo\": \"EJA\",\r\n  \"semestre\": \"OP\",\r\n  \"turno\": \"N\",\r\n  \"disciplina\": \"Desenvolvimento Back-end\",\r\n  \"alteracao_time_table\": \"PENDENTE\",\r\n  \"alteracao_suap\": \"PENDENTE\",\r\n  \"alteracao_site\": \"PENDENTE\",\r\n  \"status\": \"CANCELADO\",\r\n  \"salas\": [\r\n    {\r\n      \"sala_id\": 3,\r\n      \"tipo_vinculo\": \"NOVA\"\r\n    }\r\n  ],\r\n  \"departamentos\": [\r\n    {\r\n      \"departamento_id\": 1\r\n    }\r\n  ],\r\n  \"alteracao_professores\": [\r\n    {\r\n      \"nome_professor\": \"João Silva\",\r\n      \"tipo_professor\": \"NOVO\"\r\n    }\r\n  ],\r\n  \"periodos\": [\r\n    {\r\n      \"dia\": \"TER\",\r\n      \"referencia\": \"ATUAL\",\r\n      \"periodo\": 5\r\n    }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/solicitacoes/:solicitacao",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitacoes",
+                    ":solicitacao"
+                  ],
+                  "variable": [
+                    {
+                      "key": "solicitacao",
+                      "value": "{{SOLICITACAO_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete Token",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/solicitacoes/:solicitacao",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitacoes",
+                    ":solicitacao"
+                  ],
+                  "variable": [
+                    {
+                      "key": "solicitacao",
+                      "value": "{{SOLICITACAO_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "cookies",
+          "item": [
+            {
+              "name": "index Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/solicitacoes",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitacoes"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "2",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "store Cookies",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const body = pm.response.json();\r\nif (body.data && body.data.id) {\r\n  pm.collectionVariables.set(\"SOLICITACAO_ID\", body.data.id);\r\n}"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{XSRF-TOKEN}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"data_solicitacao\": \"2026-11-22\",\r\n  \"via_solicitacao\": \"TELEFONE\",\r\n  \"solicitante\": \"teste\",\r\n  \"motivo\": \"teste\",\r\n  \"modulo\": \"EJA\",\r\n  \"semestre\": \"OP\",\r\n  \"turno\": \"N\",\r\n  \"disciplina\": \"teste\",\r\n  \"alteracao_time_table\": \"PENDENTE\",\r\n  \"alteracao_suap\": \"PENDENTE\",\r\n  \"alteracao_site\": \"PENDENTE\",\r\n  \"status\": \"PENDENTE\",\r\n  \"salas\": [\r\n    {\r\n      \"sala_id\": 1,\r\n      \"tipo_vinculo\": \"ATUAL\"\r\n    }\r\n  ],\r\n  \"departamentos\": [\r\n    {\r\n      \"departamento_id\": 1\r\n    }\r\n  ],\r\n  \"alteracao_professores\": [\r\n    {\r\n      \"nome_professor\": \"Professor\",\r\n      \"tipo_professor\": \"ATUAL\"\r\n    }\r\n  ],\r\n  \"periodos\": [\r\n    {\r\n      \"dia\": \"SEX\",\r\n      \"referencia\": \"ATUAL\",\r\n      \"periodo\": 18\r\n    }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/solicitacoes",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitacoes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "filter Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/solicitacoes/filter?status=CANCELADO&perPage=10",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitacoes",
+                    "filter"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "CANCELADO"
+                    },
+                    {
+                      "key": "solicitante",
+                      "value": "Maria",
+                      "disabled": true
+                    },
+                    {
+                      "key": "departamento",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sala",
+                      "value": "3",
+                      "disabled": true
+                    },
+                    {
+                      "key": "perPage",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "show Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/solicitacoes/:solicitacao",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitacoes",
+                    ":solicitacao"
+                  ],
+                  "variable": [
+                    {
+                      "key": "solicitacao",
+                      "value": "{{SOLICITACAO_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{XSRF-TOKEN}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"data_solicitacao\": \"2026-11-22\",\r\n  \"via_solicitacao\": \"TELEFONE\",\r\n  \"solicitante\": \"Maria Silva\",\r\n  \"motivo\": \"Teste completo de atualização\",\r\n  \"modulo\": \"EJA\",\r\n  \"semestre\": \"OP\",\r\n  \"turno\": \"N\",\r\n  \"disciplina\": \"Desenvolvimento Back-end\",\r\n  \"alteracao_time_table\": \"PENDENTE\",\r\n  \"alteracao_suap\": \"PENDENTE\",\r\n  \"alteracao_site\": \"PENDENTE\",\r\n  \"status\": \"CANCELADO\",\r\n  \"salas\": [\r\n    {\r\n      \"sala_id\": 3,\r\n      \"tipo_vinculo\": \"NOVA\"\r\n    }\r\n  ],\r\n  \"departamentos\": [\r\n    {\r\n      \"departamento_id\": 1\r\n    }\r\n  ],\r\n  \"alteracao_professores\": [\r\n    {\r\n      \"nome_professor\": \"João Silva\",\r\n      \"tipo_professor\": \"NOVO\"\r\n    }\r\n  ],\r\n  \"periodos\": [\r\n    {\r\n      \"dia\": \"TER\",\r\n      \"referencia\": \"ATUAL\",\r\n      \"periodo\": 5\r\n    }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/solicitacoes/:solicitacao",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitacoes",
+                    ":solicitacao"
+                  ],
+                  "variable": [
+                    {
+                      "key": "solicitacao",
+                      "value": "{{SOLICITACAO_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete Cookies",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Origin",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "Referer",
+                    "value": "{{BASE_URL}}"
+                  },
+                  {
+                    "key": "X-XSRF-TOKEN",
+                    "value": "{{XSRF-TOKEN}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{BASE_URL}}/api/v1/solicitacoes/:solicitacao",
+                  "host": [
+                    "{{BASE_URL}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "solicitacoes",
+                    ":solicitacao"
+                  ],
+                  "variable": [
+                    {
+                      "key": "solicitacao",
+                      "value": "{{SOLICITACAO_ID}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": ""
+    },
+    {
+      "key": "TOKEN",
+      "value": ""
+    },
+    {
+      "key": "XSRF-TOKEN",
+      "value": ""
+    },
+    {
+      "key": "USER_ID",
+      "value": ""
+    },
+    {
+      "key": "DEPARTAMENTO_ID",
+      "value": ""
+    },
+    {
+      "key": "SALA_ID",
+      "value": ""
+    },
+    {
+      "key": "SOLICITACAO_ID",
+      "value": ""
+    }
+  ]
+}
