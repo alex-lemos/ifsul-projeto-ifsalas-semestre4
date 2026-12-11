@@ -30,10 +30,6 @@ A aplicação foi publicada no Heroku usando o `Procfile` da raiz do projeto. As
 
 Acesse o sistema: https://ifsalas-79e59a80a31d.herokuapp.com/
 
-## Repositório
-
-https://github.com/alexlemos-if/ifsul-projeto-ifsalas-semestre4
-
 ---
 
 # Estrutura de pastas e arquivos IFSalas
